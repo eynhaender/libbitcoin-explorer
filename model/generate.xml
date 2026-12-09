@@ -85,7 +85,7 @@
 
   <command symbol="address-embed" formerly="embed-addr" output="payment_address" category="WALLET" description="Create a pay-to-public-key-hash payment address with an embedded record of binary data. WARNING: any coin spent to this address is lost.">
     <option name="version" type="byte" configuration="wallet.pay_to_public_key_hash_version" description="The desired payment address version, defaults to 0." />
-    <argument name="DATA" stdin="true" type="bytes" description="The binary data to embed as Base16. This can be text or any other data. If not specified the data is read from STDIN." />
+    <argument name="DATA" stdin="true" type="bytes" description="The binary data to embed as Base16. This can be text or any other data. If not specified the data is read from STDIN, trimmed of surrounding whitespace." />
   </command>
 
   <command symbol="address-encode" formerly="encode-addr" output="payment_address" category="WALLET" description="Convert a RIPEMD160 value to a payment address.">
@@ -107,7 +107,7 @@
   </command>
 
   <command symbol="base16-encode" output="base16" category="ENCODING" description="Convert binary data to Base16.">
-    <argument name="DATA" stdin="true" type="bytes" description="The binary data to encode as Base16. This can be text or any other data. If not specified the data is read from STDIN." />
+    <argument name="DATA" stdin="true" type="bytes" description="The binary data to encode as Base16. This can be text or any other data. If not specified the data is read from STDIN, trimmed of surrounding whitespace." />
   </command>
   
   <command symbol="base32-decode" output="bytes" category="ENCODING" description="Convert a Base32 value to binary data.">
@@ -115,7 +115,7 @@
   </command>
 
   <command symbol="base32-encode" output="base32" category="ENCODING" description="Convert binary data to Base32.">
-    <argument name="DATA" stdin="true" type="bytes" description="The binary data to encode as Base32. This can be text or any other data. If not specified the data is read from STDIN." />
+    <argument name="DATA" stdin="true" type="bytes" description="The binary data to encode as Base32. This can be text or any other data. If not specified the data is read from STDIN, trimmed of surrounding whitespace." />
   </command>
 
   <command symbol="base58-decode" output="base16" category="ENCODING" description="Convert a Base58 value to Base16.">
@@ -131,7 +131,7 @@
   </command>
 
   <command symbol="base64-encode" output="base64" category="ENCODING" description="Convert binary data to Base64.">
-    <argument name="DATA" stdin="true" type="bytes" description="The binary data to encode as Base64. This can be text or any other data. If not specified the data is read from STDIN." />
+    <argument name="DATA" stdin="true" type="bytes" description="The binary data to encode as Base64. This can be text or any other data. If not specified the data is read from STDIN, trimmed of surrounding whitespace." />
   </command>
 
   <command symbol="bitcoin160" output="base16" category="HASH" description="Perform a RIPEMD160 hash of a SHA256 hash of Base16 data.">
@@ -877,13 +877,13 @@
 
   <command symbol="message-sign" output="signature" category="MESSAGING" description="Create a message signature.">
     <argument name="WIF" type="wif" required="true" description="The WIF private key to use for signing." />
-    <argument name="MESSAGE" stdin="true" type="bytes" description="The binary message data to sign. If not specified the message is read from STDIN." />
+    <argument name="MESSAGE" stdin="true" type="bytes" description="The binary message data to sign. If not specified the message is read from STDIN, trimmed of surrounding whitespace." />
   </command>
 
   <command symbol="message-validate" output="string" category="MESSAGING" description="Validate a message signature.">
     <argument name="PAYMENT_ADDRESS" required="true" type="payment_address" description="The payment address of the message signer."/>
     <argument name="SIGNATURE" required="true" type="signature" description="The message signature." />
-    <argument name="MESSAGE" stdin="true" type="bytes" description="The binary message data for which the signature applies. If not specified the message is read from STDIN." />
+    <argument name="MESSAGE" stdin="true" type="bytes" description="The binary message data for which the signature applies. If not specified the message is read from STDIN, trimmed of surrounding whitespace." />
     <define name="BX_MESSAGE_VALIDATE_INDEX_VALID_SIGNATURE" value="The signature is valid." />
     <define name="BX_MESSAGE_VALIDATE_INDEX_INVALID_SIGNATURE" value="The signature is not valid." />
   </command>

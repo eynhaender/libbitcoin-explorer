@@ -151,7 +151,7 @@ public:
         (
             "MESSAGE",
             value<explorer::config::bytes>(&argument_.message),
-            "The binary message data for which the signature applies. If not specified the message is read from STDIN."
+            "The binary message data for which the signature applies. If not specified the message is read from STDIN, trimmed of surrounding whitespace."
         );
 
         return options;
